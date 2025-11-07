@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Test</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Modal Test Page</h1>
+    
+    <div style="margin: 20px;">
+        <button id="test-evidence" style="background: blue; color: white; padding: 10px; margin: 5px;">Test Evidence Modal</button>
+        <button id="test-growth" style="background: green; color: white; padding: 10px; margin: 5px;">Test Growth Modal</button>
+        <button id="test-skills" style="background: purple; color: white; padding: 10px; margin: 5px;">Test Skills Modal</button>
+        <button id="direct-show" style="background: orange; color: white; padding: 10px; margin: 5px;">Direct Show Test</button>
+    </div>
+    
+    <div id="debug-output" style="background: #ffffff; border: 2px solid #333; padding: 20px; margin: 20px; font-family: monospace; color: #000;">
+        <h3 style="color: #000; margin-top: 0;">Debug Output:</h3>
+        <div id="log" style="color: #000; background: #f9f9f9; padding: 10px; border: 1px solid #ccc; max-height: 300px; overflow-y: auto;"></div>
+    </div>
+    
+    <!-- Create a simple test competency row -->
+    <div style="display: none;">
+        <div class="competency-row" data-competency="test-competency">
+            <div class="competency-summary">
+                <h4>Test Competency</h4>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Include the modals -->
+    <div id="user-evidence-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Evidence Modal</h3>
+            <p id="user-evidence-competency-name">Test</p>
+            <textarea id="user-evidence-text"></textarea>
+            <input type="text" id="user-evidence-link" placeholder="Link">
+            <input type="text" id="user-evidence-link-title" placeholder="Link Title">
+            <button onclick="this.closest('.modal-overlay').classList.add('hidden')">Close</button>
+        </div>
+    </div>
+    
+    <div id="user-growth-actions-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Growth Actions Modal</h3>
+            <p id="user-growth-competency-name">Test</p>
+            <textarea id="user-growth-action"></textarea>
+            <select id="user-growth-progress">
+                <option value="Not Started">Not Started</option>
+            </select>
+            <textarea id="user-growth-notes"></textarea>
+            <button onclick="this.closest('.modal-overlay').classList.add('hidden')">Close</button>
+        </div>
+    </div>
+    
+    <div id="user-edit-skills-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Skills Modal</h3>
+            <p id="user-skills-competency-name">Test</p>
+            <div id="user-skills-list"></div>
+            <button onclick="this.closest('.modal-overlay').classList.add('hidden')">Close</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            logDiv.innerHTML += '<div style="color: #000; padding: 2px; border-bottom: 1px solid #eee;">' + new Date().toLocaleTimeString() + ': ' + message + '</div>';
+            console.log(message);
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            log('DOM loaded');
+            
+            // Check if functions exist
+            log('showUserEvidenceModal exists: ' + (typeof showUserEvidenceModal));
+            log('showUserGrowthModal exists: ' + (typeof showUserGrowthModal));
+            log('showUserSkillsModal exists: ' + (typeof showUserSkillsModal));
+            
+            // Check if they're in window object
+            log('window.showUserEvidenceModal: ' + (typeof window.showUserEvidenceModal));
+            log('window.showUserGrowthModal: ' + (typeof window.showUserGrowthModal));
+            log('window.showUserSkillsModal: ' + (typeof window.showUserSkillsModal));
+            
+            // Check if getUserData function exists (dependency)
+            log('getUserData exists: ' + (typeof getUserData));
+            
+            // Try to list all functions that start with "showUser"
+            let userFunctions = [];
+            for (let prop in window) {
+                if (typeof window[prop] === 'function' && prop.startsWith('showUser')) {
+                    userFunctions.push(prop);
+                }
+            }
+            log('Functions starting with showUser: ' + userFunctions.join(', '));
+            
+            // Test buttons
+            log('Setting up click handlers...');
+            
+            const evidenceBtn = document.getElementById('test-evidence');
+            const growthBtn = document.getElementById('test-growth');
+            const skillsBtn = document.getElementById('test-skills');
+            const directBtn = document.getElementById('direct-show');
+            
+            log('Button elements found:');
+            log('- Evidence button: ' + (evidenceBtn ? 'YES' : 'NO'));
+            log('- Growth button: ' + (growthBtn ? 'YES' : 'NO'));
+            log('- Skills button: ' + (skillsBtn ? 'YES' : 'NO'));
+            log('- Direct button: ' + (directBtn ? 'YES' : 'NO'));
+            
+            if (evidenceBtn) {
+                evidenceBtn.onclick = function() {
+                    log('🔵 EVIDENCE BUTTON CLICKED');
+                    log('Testing evidence modal...');
+                    try {
+                        log('Function type: ' + typeof showUserEvidenceModal);
+                        if (typeof showUserEvidenceModal === 'function') {
+                            log('Calling showUserEvidenceModal with test-competency...');
+                            showUserEvidenceModal('test-competency');
+                            log('Evidence modal called successfully');
+                        } else {
+                            log('showUserEvidenceModal is not a function: ' + typeof showUserEvidenceModal);
+                        }
+                    } catch (e) {
+                        log('Error: ' + e.message);
+                        log('Stack: ' + e.stack);
+                    }
+                };
+                log('Evidence button click handler attached');
+            }
+            
+            if (growthBtn) {
+                growthBtn.onclick = function() {
+                    log('🟢 GROWTH BUTTON CLICKED');
+                    log('Testing growth modal...');
+                    try {
+                        log('Function type: ' + typeof showUserGrowthModal);
+                        if (typeof showUserGrowthModal === 'function') {
+                            log('Calling showUserGrowthModal with test-competency...');
+                            showUserGrowthModal('test-competency');
+                            log('Growth modal called successfully');
+                        } else {
+                            log('showUserGrowthModal is not a function: ' + typeof showUserGrowthModal);
+                        }
+                    } catch (e) {
+                        log('Error: ' + e.message);
+                        log('Stack: ' + e.stack);
+                    }
+                };
+                log('Growth button click handler attached');
+            }
+            
+            if (skillsBtn) {
+                skillsBtn.onclick = function() {
+                    log('🟣 SKILLS BUTTON CLICKED');
+                    log('Testing skills modal...');
+                    try {
+                        log('Function type: ' + typeof showUserSkillsModal);
+                        if (typeof showUserSkillsModal === 'function') {
+                            log('Calling showUserSkillsModal with test-competency...');
+                            showUserSkillsModal('test-competency');
+                            log('Skills modal called successfully');
+                        } else {
+                            log('showUserSkillsModal is not a function: ' + typeof showUserSkillsModal);
+                        }
+                    } catch (e) {
+                        log('Error: ' + e.message);
+                        log('Stack: ' + e.stack);
+                    }
+                };
+                log('Skills button click handler attached');
+            }
+            
+            if (directBtn) {
+                directBtn.onclick = function() {
+                    log('Direct show test...');
+                    const modal = document.getElementById('user-evidence-modal');
+                    if (modal) {
+                        log('Modal found, attempting to show...');
+                        modal.classList.remove('hidden');
+                        modal.style.setProperty('display', 'flex', 'important');
+                        modal.style.setProperty('position', 'fixed', 'important');
+                        modal.style.setProperty('top', '0', 'important');
+                        modal.style.setProperty('left', '0', 'important');
+                        modal.style.setProperty('width', '100%', 'important');
+                        modal.style.setProperty('height', '100%', 'important');
+                        modal.style.setProperty('z-index', '99999', 'important');
+                        log('Direct show completed');
+                    } else {
+                        log('Modal not found!');
+                    }
+                };
+                log('Direct button click handler attached');
+            }
+            
+            log('All click handlers setup complete');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Skills Centre - Explore and manage your skills dashboard">
+    <meta name="author" content="CreateFuture">
+    <title>Skills Centre | Analysts Atelier</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- External resources -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo-container">
+            <a href="homepage.html" aria-label="Go to homepage">
+                <img src="Images/CF_Master_White (1).png" alt="CreateFuture Logo" class="nav-logo">
+            </a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="competency-frameworks.html">Competency Frameworks</a></li>
+                <li class="nav-dropdown">
+                    <a href="skills-centre.html" class="nav-dropdown-toggle nav-active">Skills Centre</a>
+                    <div class="nav-dropdown-menu">
+                        <a href="skills-centre.html">Skills Dashboard</a>
+                        <a href="search-skills.html">Search Skills</a>
+                        <a href="review-my-skills.html">Review My Skills</a>
+                    </div>
+                </li>
+                <li><a href="#" aria-label="Atelier - Coming soon">Atelier</a></li>
+                <li><a href="who-we-are.html">Who We Are</a></li>
+                <li><a href="#" class="support-link">Support</a></li>
+                <li><button type="button" class="logout-link" onclick="logout()" aria-label="Log out of your account">Log Out</button></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="header-divider"></div>
+
+    <main class="page-content">
+        <!-- Skills Centre Dashboard -->
+        <div class="skills-centre-dashboard">
+            
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h2 class="welcome-title">Welcome to the Skills Centre</h2>
+                    <p class="welcome-description">Your central hub for managing skills, discovering expertise, and gaining insights into our team's capabilities.</p>
+                    <div class="last-activity">
+                        <i class="fas fa-clock"></i>
+                        <span>Last visited: <span id="last-visit-date">Never</span></span>
+                    </div>
+                </div>
+                <div class="welcome-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="total-analysts">18</span>
+                        <span class="stat-label">Active Analysts</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="total-skills">127</span>
+                        <span class="stat-label">Tracked Skills</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Actions -->
+            <div class="dashboard-actions">
+                
+                <!-- Review My Skills Card -->
+                <div class="action-card" onclick="navigateToMySkills()">
+                    <div class="card-header">
+                        <div class="card-icon review-skills">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="card-title-section">
+                            <h3 class="card-title">Review My Skills</h3>
+                            <p class="card-description">Update and manage your personal skill profile</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-stats">
+                            <div class="stat">
+                                <span class="stat-value" id="my-skills-count">12</span>
+                                <span class="stat-name">Skills Tracked</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="my-expert-skills">4</span>
+                                <span class="stat-name">Expert Level</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="last-review">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Last reviewed: <span id="last-review-date">2 weeks ago</span></span>
+                            </div>
+                            <div class="card-action">
+                                <span class="action-text">Manage Skills</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Skills Card -->
+                <div class="action-card" onclick="navigateToSearchSkills()">
+                    <div class="card-header">
+                        <div class="card-icon search-skills">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="card-title-section">
+                            <h3 class="card-title">Search Skills</h3>
+                            <p class="card-description">Find expertise and skills within the team</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-stats">
+                            <div class="stat">
+                                <span class="stat-value" id="searchable-skills">127</span>
+                                <span class="stat-name">Skills Available</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="expert-analysts">43</span>
+                                <span class="stat-name">Expert Skills</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="popular-searches">
+                                <i class="fas fa-fire"></i>
+                                <span>Popular: Requirements Analysis, Stakeholder Management</span>
+                            </div>
+                            <div class="card-action">
+                                <span class="action-text">Find Expertise</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysts Dashboard Card -->
+                <div class="action-card" onclick="navigateToAnalyticsDashboard()">
+                    <div class="card-header">
+                        <div class="card-icon analytics-dashboard">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="card-title-section">
+                            <h3 class="card-title">Analysts Dashboard</h3>
+                            <p class="card-description">Generate reports and insights on team capabilities</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-stats">
+                            <div class="stat">
+                                <span class="stat-value" id="available-reports">8</span>
+                                <span class="stat-name">Report Types</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="data-points">2.4k</span>
+                                <span class="stat-name">Data Points</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="recent-reports">
+                                <i class="fas fa-file-chart"></i>
+                                <span>Latest: Skills Gap Analysis (3 days ago)</span>
+                            </div>
+                            <div class="card-action">
+                                <span class="action-text">View Analytics</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Quick Insights Section -->
+            <div class="quick-insights">
+                <h3 class="insights-title">Quick Insights</h3>
+                <div class="insights-grid">
+                    
+                    <div class="insight-card">
+                        <div class="insight-icon">
+                            <i class="fas fa-trending-up"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4 class="insight-title">Growing Skills</h4>
+                            <p class="insight-description">5 analysts are developing Data Analytics skills this quarter</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4 class="insight-title">Top Expertise</h4>
+                            <p class="insight-description">Requirements Analysis and Stakeholder Management are our strongest areas</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4 class="insight-title">Skill Gaps</h4>
+                            <p class="insight-description">Machine Learning and AI knowledge could be expanded</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4 class="insight-title">Team Growth</h4>
+                            <p class="insight-description">3 new analysts joined this month with fresh perspectives</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Recent Activity Feed -->
+            <div class="activity-section">
+                <h3 class="activity-title">Recent Activity</h3>
+                <div class="activity-feed">
+                    
+                    <div class="activity-item">
+                        <div class="activity-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Amy Nicholson</strong> updated their Agile Methodologies skill to Expert level</p>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                        <div class="activity-type skill-update">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Gavin Hill</strong> added new skill: Machine Learning for Business Analysis</p>
+                            <span class="activity-time">1 day ago</span>
+                        </div>
+                        <div class="activity-type skill-added">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Nicole Shelley De Santana</strong> completed certification in Process Modeling</p>
+                            <span class="activity-time">3 days ago</span>
+                        </div>
+                        <div class="activity-type certification">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Sebastian Gaetani</strong> shared expertise in API Documentation</p>
+                            <span class="activity-time">5 days ago</span>
+                        </div>
+                        <div class="activity-type knowledge-share">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="view-all-activity">
+                    <a href="#" class="view-all-link">View All Activity <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="simple-auth.js"></script>
+    <script src="skills-centre.js"></script>
+</body>
+</html>

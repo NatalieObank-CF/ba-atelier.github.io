@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review My Skills - Personal skills management and development tracking">
+    <meta name="author" content="CreateFuture">
+    <title>Review My Skills | Analysts Atelier</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- External resources -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Skills Summary Cards Styling Override -->
+    <style>
+        /* Override skills-summary to match search-skills layout */
+        .skills-header .skills-summary {
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 20px 0;
+            flex-wrap: nowrap;
+        }
+
+        /* Ensure summary cards use the same styling as search-skills */
+        .skills-header .summary-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .skills-header .summary-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(196, 255, 53, 0.3);
+        }
+
+        .skills-header .summary-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, rgba(196, 255, 53, 0.2), rgba(196, 255, 53, 0.1));
+            color: #C4FF35;
+            flex-shrink: 0;
+        }
+
+        .skills-header .summary-icon.expert {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1));
+            color: #FFD700;
+        }
+
+        .skills-header .summary-icon.developing {
+            background: linear-gradient(135deg, rgba(69, 183, 209, 0.2), rgba(69, 183, 209, 0.1));
+            color: #45B7D1;
+        }
+
+        .skills-header .summary-icon.interested {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.2), rgba(255, 107, 157, 0.1));
+            color: #FF6B9D;
+        }
+
+        .skills-header .summary-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .skills-header .summary-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+
+        .skills-header .summary-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .skills-header .skills-summary {
+                gap: 10px;
+            }
+            
+            .skills-header .summary-card {
+                min-width: 120px;
+                padding: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .skills-header .skills-summary {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            
+            .skills-header .summary-card {
+                min-width: calc(50% - 4px);
+                flex: 1 1 calc(50% - 4px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .skills-header .skills-summary {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .skills-header .summary-card {
+                min-width: auto;
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="site-header" role="banner">
+        <div class="logo-container">
+            <a href="homepage.html" aria-label="Go to homepage">
+                <img src="Images/CF_Master_White (1).png" alt="CreateFuture Logo" class="nav-logo">
+            </a>
+        </div>
+        <nav class="main-nav" role="navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="competency-frameworks.html">Competency Frameworks</a></li>
+                <li class="nav-dropdown">
+                    <a href="skills-centre.html" class="nav-dropdown-toggle nav-active">Skills Centre</a>
+                    <div class="nav-dropdown-menu">
+                        <a href="skills-centre.html">Skills Dashboard</a>
+                        <a href="search-skills.html">Search Skills</a>
+                        <a href="review-my-skills.html">Review My Skills</a>
+                    </div>
+                </li>
+                <li><a href="#" aria-label="Atelier - Coming soon">Atelier</a></li>
+                <li><a href="who-we-are.html">Who We Are</a></li>
+                <li><a href="#" class="support-link" onclick="openSupportModal(event)">Support</a></li>
+                <li><button type="button" class="logout-link" onclick="logout()" aria-label="Log out of your account">Log Out</button></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="header-divider"></div>
+
+    <main class="page-content">
+        <!-- Skills Review Dashboard -->
+        <div class="skills-review-container">
+            
+            <!-- Page Header -->
+            <div class="skills-header">
+                <div class="header-content">
+                    <div class="back-navigation">
+                        <a href="skills-centre.html" class="back-link">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Skills Centre
+                        </a>
+                    </div>
+                    <h1 class="page-title">Review My Skills</h1>
+                    <p class="page-description">Manage your personal skill profile, update proficiency levels, and track your interests</p>
+                </div>
+                
+                <!-- Skills Summary Stats -->
+                <div class="skills-summary">
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="summary-content">
+                            <span class="summary-number" id="total-skills-count">0</span>
+                            <span class="summary-label">Total Skills</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-icon expert">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="summary-content">
+                            <span class="summary-number" id="expert-skills-count">0</span>
+                            <span class="summary-label">Expert Level</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-icon developing">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="summary-content">
+                            <span class="summary-number" id="developing-skills-count">0</span>
+                            <span class="summary-label">Learning</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-icon interested">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="summary-content">
+                            <span class="summary-number" id="interested-skills-count">0</span>
+                            <span class="summary-label">Interests</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Management Actions -->
+            <div class="skills-actions">
+                <div class="actions-left">
+                </div>
+                
+                <div class="actions-right">
+                    <div class="search-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="skills-search" placeholder="Search your skills..." />
+                        <button class="clear-search" id="clear-search-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <button class="btn-secondary" onclick="resetSkillsData()" title="Reset to sample data">
+                        <i class="fas fa-refresh"></i>
+                        Reset Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Skills Table -->
+            <div class="skills-table-container">
+                <table class="skills-table" id="skills-table">
+                    <thead>
+                        <tr>
+                            <th class="skill-name-col">Skill Name</th>
+                            <th class="category-col">Category</th>
+                            <th class="rating-col">Skill Rating</th>
+                            <th class="interest-col">Interest Level</th>
+                        </tr>
+                    </thead>
+                    <tbody id="skills-table-body">
+                        <!-- Skills will be populated here -->
+                    </tbody>
+                </table>
+                
+                <div class="no-skills-message" id="no-skills-message" style="display: none;">
+                    <div class="no-skills-content">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>No skills found</h3>
+                        <p>Start building your skill profile by adding your first skill.</p>
+                        <button class="btn-primary" onclick="openAddSkillModal()">
+                            <i class="fas fa-plus"></i>
+                            Add Your First Skill
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Add New Skill Modal -->
+    <div class="modal-overlay" id="add-skill-modal" style="display: none;">
+        <div class="modal-content add-skill-modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Skill</h3>
+                <button class="modal-close" onclick="closeAddSkillModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="add-skill-form">
+                    <div class="form-group">
+                        <label for="skill-name">Skill Name</label>
+                        <input type="text" id="skill-name" name="skillName" placeholder="Enter skill name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skill-category">Category</label>
+                        <select id="skill-category" name="skillCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="technical">Technical Skills</option>
+                            <option value="business-analysis">Business Analysis</option>
+                            <option value="communication">Communication & Stakeholder Management</option>
+                            <option value="project-management">Project & Process Management</option>
+                            <option value="domain">Domain Knowledge</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skill-level">Proficiency Level</label>
+                        <div class="proficiency-selector">
+                            <button type="button" class="proficiency-btn" data-level="not-assessed">
+                                <i class="fas fa-question"></i>
+                                <span>Not Assessed</span>
+                                <small>Not yet evaluated</small>
+                            </button>
+                            <button type="button" class="proficiency-btn" data-level="learning">
+                                <i class="fas fa-seedling"></i>
+                                <span>Learning</span>
+                                <small>Currently developing</small>
+                            </button>
+                            <button type="button" class="proficiency-btn" data-level="proficient">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Proficient</span>
+                                <small>Solid competence</small>
+                            </button>
+                            <button type="button" class="proficiency-btn" data-level="expert">
+                                <i class="fas fa-star"></i>
+                                <span>Expert</span>
+                                <small>Advanced expertise</small>
+                            </button>
+                        </div>
+                        <input type="hidden" id="selected-level" name="skillLevel" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skill-notes">Notes (Optional)</label>
+                        <textarea id="skill-notes" name="skillNotes" placeholder="Add any additional notes about this skill..." rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeAddSkillModal()">Cancel</button>
+                <button type="submit" form="add-skill-form" class="btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Add Skill
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Skill Modal -->
+    <div class="modal-overlay" id="edit-skill-modal" style="display: none;">
+        <div class="modal-content edit-skill-modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Skill</h3>
+                <button class="modal-close" onclick="closeEditSkillModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="edit-skill-form">
+                    <input type="hidden" id="edit-skill-id" name="skillId">
+                    
+                    <div class="form-group">
+                        <label for="edit-skill-name">Skill Name</label>
+                        <input type="text" id="edit-skill-name" name="skillName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-skill-category">Category</label>
+                        <select id="edit-skill-category" name="skillCategory" required>
+                            <option value="technical">Technical Skills</option>
+                            <option value="business-analysis">Business Analysis</option>
+                            <option value="communication">Communication & Stakeholder Management</option>
+                            <option value="project-management">Project & Process Management</option>
+                            <option value="domain">Domain Knowledge</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-skill-level">Proficiency Level</label>
+                        <div class="proficiency-selector" id="edit-proficiency-selector">
+                            <button type="button" class="proficiency-btn" data-level="not-assessed">
+                                <i class="fas fa-question"></i>
+                                <span>Not Assessed</span>
+                                <small>Not yet evaluated</small>
+                            </button>
+                            <button type="button" class="proficiency-btn" data-level="learning">
+                                <i class="fas fa-seedling"></i>
+                                <span>Learning</span>
+                                <small>Currently developing</small>
+                            </button>
+                            <button type="button" class="proficiency-btn" data-level="proficient">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Proficient</span>
+                                <small>Solid competence</small>
+                            </button>
+                            <button type="button" class="proficiency-btn" data-level="expert">
+                                <i class="fas fa-star"></i>
+                                <span>Expert</span>
+                                <small>Advanced expertise</small>
+                            </button>
+                        </div>
+                        <input type="hidden" id="edit-selected-level" name="skillLevel" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-skill-notes">Notes</label>
+                        <textarea id="edit-skill-notes" name="skillNotes" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn-danger" onclick="deleteSkill()">
+                    <i class="fas fa-trash"></i>
+                    Delete
+                </button>
+                <div class="modal-actions-right">
+                    <button type="button" class="btn-secondary" onclick="closeEditSkillModal()">Cancel</button>
+                    <button type="submit" form="edit-skill-form" class="btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div id="support-modal" class="modal" style="display: none;">
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Support & Help Center</h2>
+                    <button class="modal-close" onclick="closeSupportModal()" aria-label="Close support modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="support-options">
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="support-content">
+                                <h3>User Guide</h3>
+                                <p>Access comprehensive documentation and tutorials</p>
+                                <a href="#" class="support-link-btn">View Guide</a>
+                            </div>
+                        </div>
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="support-content">
+                                <h3>Video Tutorials</h3>
+                                <p>Watch step-by-step video guides for all features</p>
+                                <a href="#" class="support-link-btn">Watch Videos</a>
+                            </div>
+                        </div>
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="support-content">
+                                <h3>Contact Support</h3>
+                                <p>Get direct help from our support team</p>
+                                <a href="mailto:support@createfuture.com" class="support-link-btn">Send Email</a>
+                            </div>
+                        </div>
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="support-content">
+                                <h3>FAQ</h3>
+                                <p>Find answers to frequently asked questions</p>
+                                <a href="#" class="support-link-btn">View FAQ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="simple-auth.js"></script>
+    <script src="review-my-skills.js"></script>
+    <script>
+        // Support modal functionality
+        function openSupportModal(event) {
+            event.preventDefault();
+            document.getElementById('support-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSupportModal() {
+            document.getElementById('support-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('support-modal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeSupportModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && document.getElementById('support-modal').style.display === 'flex') {
+                closeSupportModal();
+            }
+        });
+    </script>
+</body>
+</html>

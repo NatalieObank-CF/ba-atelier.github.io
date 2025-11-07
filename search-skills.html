@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search Skills - Find expertise and skills within the team">
+    <meta name="author" content="CreateFuture">
+    <title>Search Skills | Analysts Atelier</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- External resources -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="site-header" role="banner">
+        <div class="logo-container">
+            <a href="homepage.html" aria-label="Go to homepage">
+                <img src="Images/CF_Master_White (1).png" alt="CreateFuture Logo" class="nav-logo">
+            </a>
+        </div>
+        <nav class="main-nav" role="navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="competency-frameworks.html">Competency Frameworks</a></li>
+                <li class="nav-dropdown">
+                    <a href="skills-centre.html" class="nav-dropdown-toggle nav-active">Skills Centre</a>
+                    <div class="nav-dropdown-menu">
+                        <a href="skills-centre.html">Skills Dashboard</a>
+                        <a href="search-skills.html">Search Skills</a>
+                        <a href="review-my-skills.html">Review My Skills</a>
+                    </div>
+                </li>
+                <li><a href="#" aria-label="Atelier - Coming soon">Atelier</a></li>
+                <li><a href="who-we-are.html">Who We Are</a></li>
+                <li><a href="#" class="support-link" onclick="openSupportModal(event)">Support</a></li>
+                <li><button type="button" class="logout-link" onclick="logout()" aria-label="Log out of your account">Log Out</button></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="header-divider"></div>
+
+    <main class="page-content">
+        <!-- Search Skills Dashboard -->
+        <div class="search-skills-container">
+            
+            <!-- Page Header -->
+            <div class="search-skills-header">
+                <div class="header-content">
+                    <div class="back-navigation">
+                        <a href="skills-centre.html" class="back-link">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Skills Centre
+                        </a>
+                    </div>
+                    <h1 class="page-title">Search Skills</h1>
+                    <p class="page-description">Find expertise and skills within the team. Connect with colleagues who have the skills you need.</p>
+                </div>
+                
+                <!-- Skills Summary Stats -->
+                <div class="skills-summary">
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="summary-content">
+                            <span class="summary-number" id="total-analysts-count">18</span>
+                            <span class="summary-label">Team Members</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-icon expert">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="summary-content">
+                            <span class="summary-number" id="total-skills-count">127</span>
+                            <span class="summary-label">Total Skills</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-icon developing">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="summary-content">
+                            <span class="summary-number" id="expert-skills-count">43</span>
+                            <span class="summary-label">Expert Skills</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-icon interested">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="summary-content">
+                            <span class="summary-number" id="developing-skills-count">84</span>
+                            <span class="summary-label">Developing Skills</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Search & Filter Interface -->
+            <div class="search-filter-panel">
+                <div class="search-filter-header">
+                    <h3>Find Team Expertise</h3>
+                    <p>Search by name, skill, grade level, or expertise area to discover colleagues with the skills you need</p>
+                </div>
+                
+                <div class="search-filter-controls">
+                    <div class="search-group">
+                        <label for="skills-search">Search Team Skills</label>
+                        <div class="enhanced-search-container">
+                            <i class="fas fa-search enhanced-search-icon"></i>
+                            <input type="text" id="skills-search" placeholder="Search for skills, analysts, or expertise..." class="enhanced-search-input" />
+                            <button class="clear-search-btn" id="clear-search-btn" title="Clear search" style="display: none;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="grade-filter">Filter by Grade Level</label>
+                        <div class="enhanced-select-container">
+                            <i class="fas fa-graduation-cap enhanced-select-icon"></i>
+                            <select id="grade-filter" class="enhanced-select">
+                                <option value="">All Grade Levels</option>
+                                <option value="Graduate">Graduate</option>
+                                <option value="Junior">Junior</option>
+                                <option value="Mid-Level">Mid-Level</option>
+                                <option value="Senior">Senior</option>
+                                <option value="Lead">Lead</option>
+                                <option value="Principal">Principal</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="skill-level-filter">Filter by Skill Level</label>
+                        <div class="enhanced-select-container">
+                            <i class="fas fa-chart-bar enhanced-select-icon"></i>
+                            <select id="skill-level-filter" class="enhanced-select">
+                                <option value="">All Skill Levels</option>
+                                <option value="Expert">Expert</option>
+                                <option value="Proficient">Proficient</option>
+                                <option value="Developing">Developing</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Interested">Interested</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="category-filter">Filter by Category</label>
+                        <div class="enhanced-select-container">
+                            <i class="fas fa-tags enhanced-select-icon"></i>
+                            <select id="category-filter" class="enhanced-select">
+                                <option value="">All Categories</option>
+                                <option value="Technical">Technical Skills</option>
+                                <option value="Business Analysis">Business Analysis</option>
+                                <option value="Communication">Communication & Stakeholder Management</option>
+                                <option value="Project Management">Project & Process Management</option>
+                                <option value="Domain Knowledge">Domain Knowledge</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="action-group">
+                        <button id="clear-filters-btn" class="clear-filters-btn">
+                            <i class="fas fa-filter"></i>
+                            Clear Filters
+                        </button>
+                        <button id="export-results-btn" class="export-results-btn">
+                            <i class="fas fa-download"></i>
+                            Export CSV
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Active Filters Display -->
+                <div class="active-filters-container" id="active-filters" style="display: none;">
+                    <div class="active-filters-header">
+                        <span class="active-filters-label">Active filters:</span>
+                        <div class="active-filters-list" id="active-filters-list">
+                            <!-- Active filter tags will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Results Section -->
+            <div class="results-section">
+                <div class="results-header">
+                    <div class="results-info">
+                        <h3>Search Results</h3>
+                        <div class="results-summary">
+                            <span class="results-count">Showing <span id="results-count">0</span> results</span>
+                            <div class="sort-indicator" id="sort-indicator" style="display: none;">
+                                <i class="fas fa-sort-amount-down"></i>
+                                <span>Sorted by <span id="current-sort-field">Name</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button class="view-toggle-btn active" data-view="table" title="Table view">
+                            <i class="fas fa-table"></i>
+                        </button>
+                        <button class="view-toggle-btn" data-view="grid" title="Grid view">
+                            <i class="fas fa-th"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="results-table-container">
+                    <table class="enhanced-results-table" id="search-results-table">
+                        <thead>
+                            <tr>
+                                <th class="name-col sortable" data-sort="name">
+                                    <div class="th-content">
+                                        <i class="fas fa-user"></i>
+                                        <span>Full Name</span>
+                                        <i class="fas fa-sort sort-icon"></i>
+                                    </div>
+                                </th>
+                                <th class="grade-col sortable" data-sort="grade">
+                                    <div class="th-content">
+                                        <i class="fas fa-award"></i>
+                                        <span>Grade/Level</span>
+                                        <i class="fas fa-sort sort-icon"></i>
+                                    </div>
+                                </th>
+                                <th class="skills-col sortable" data-sort="skillCount">
+                                    <div class="th-content">
+                                        <i class="fas fa-cogs"></i>
+                                        <span>Skills Overview</span>
+                                        <i class="fas fa-sort sort-icon"></i>
+                                    </div>
+                                </th>
+                                <th class="top-skill-col">
+                                    <div class="th-content">
+                                        <i class="fas fa-star"></i>
+                                        <span>Top Skill</span>
+                                    </div>
+                                </th>
+                                <th class="expertise-col">
+                                    <div class="th-content">
+                                        <i class="fas fa-tags"></i>
+                                        <span>Expertise Areas</span>
+                                    </div>
+                                </th>
+                                <th class="actions-col">
+                                    <div class="th-content">
+                                        <i class="fas fa-tools"></i>
+                                        <span>Actions</span>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="search-results-body">
+                            <!-- Results will be populated here -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="no-results-message" id="no-results-message" style="display: none;">
+                        <div class="no-results-content">
+                            <i class="fas fa-search-minus"></i>
+                            <h3>No Results Found</h3>
+                            <p>We couldn't find any skills or team members matching your search criteria.</p>
+                            <div class="no-results-suggestions">
+                                <p><strong>Try:</strong></p>
+                                <ul>
+                                    <li>Adjusting your search terms</li>
+                                    <li>Clearing some filters</li>
+                                    <li>Searching for broader skill categories</li>
+                                </ul>
+                            </div>
+                            <button class="btn-primary" onclick="clearAllFilters()">
+                                <i class="fas fa-refresh"></i>
+                                Clear All Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Pagination -->
+            <div class="pagination-section" id="pagination-container" style="display: none;">
+                <div class="pagination-info">
+                    <span class="pagination-text">
+                        Showing <span id="pagination-start">1</span>-<span id="pagination-end">25</span> of <span id="pagination-total">0</span> results
+                    </span>
+                    <div class="results-per-page">
+                        <label for="items-per-page">Results per page:</label>
+                        <select id="items-per-page" class="items-per-page-select">
+                            <option value="10">10</option>
+                            <option value="25" selected>25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="pagination-controls">
+                    <button class="pagination-btn nav-btn" id="first-page-btn" title="First page" disabled>
+                        <i class="fas fa-angle-double-left"></i>
+                    </button>
+                    <button class="pagination-btn nav-btn" id="prev-page-btn" title="Previous page" disabled>
+                        <i class="fas fa-angle-left"></i>
+                        <span>Previous</span>
+                    </button>
+                    
+                    <div class="page-numbers" id="page-numbers">
+                        <!-- Page numbers will be generated here -->
+                    </div>
+                    
+                    <button class="pagination-btn nav-btn" id="next-page-btn" title="Next page">
+                        <span>Next</span>
+                        <i class="fas fa-angle-right"></i>
+                    </button>
+                    <button class="pagination-btn nav-btn" id="last-page-btn" title="Last page">
+                        <i class="fas fa-angle-double-right"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Contact Analyst</h3>
+                <button class="modal-close" onclick="closeContactModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="contact-info">
+                    <div class="analyst-profile">
+                        <div class="analyst-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="analyst-details">
+                            <h4 id="contact-analyst-name">Analyst Name</h4>
+                            <p id="contact-analyst-grade">Grade Level</p>
+                            <p id="contact-analyst-skill">Skill Area</p>
+                        </div>
+                    </div>
+                    <div class="contact-options">
+                        <a href="#" id="contact-email-link" class="contact-option">
+                            <i class="fas fa-envelope"></i>
+                            Send Email
+                        </a>
+                        <a href="#" id="contact-teams-link" class="contact-option">
+                            <i class="fab fa-microsoft"></i>
+                            Message on Teams
+                        </a>
+                        <a href="#" id="contact-linkedin-link" class="contact-option">
+                            <i class="fab fa-linkedin"></i>
+                            View LinkedIn Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div id="support-modal" class="modal" style="display: none;">
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Support & Help Center</h2>
+                    <button class="modal-close" onclick="closeSupportModal()" aria-label="Close support modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="support-options">
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="support-content">
+                                <h3>User Guide</h3>
+                                <p>Access comprehensive documentation and tutorials</p>
+                                <a href="#" class="support-link-btn">View Guide</a>
+                            </div>
+                        </div>
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="support-content">
+                                <h3>Video Tutorials</h3>
+                                <p>Watch step-by-step video guides for all features</p>
+                                <a href="#" class="support-link-btn">Watch Videos</a>
+                            </div>
+                        </div>
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="support-content">
+                                <h3>Contact Support</h3>
+                                <p>Get direct help from our support team</p>
+                                <a href="mailto:support@createfuture.com" class="support-link-btn">Send Email</a>
+                            </div>
+                        </div>
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="support-content">
+                                <h3>FAQ</h3>
+                                <p>Find answers to frequently asked questions</p>
+                                <a href="#" class="support-link-btn">View FAQ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="simple-auth.js"></script>
+    <script src="search-skills.js"></script>
+    <script>
+        // Support modal functionality
+        function openSupportModal(event) {
+            event.preventDefault();
+            document.getElementById('support-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSupportModal() {
+            document.getElementById('support-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('support-modal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeSupportModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && document.getElementById('support-modal').style.display === 'flex') {
+                closeSupportModal();
+            }
+        });
+    </script>
+</body>
+</html>

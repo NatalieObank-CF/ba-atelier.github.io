@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Analysts Atelier Homepage - Access your professional development tools and resources">
+    <meta name="author" content="CreateFuture">
+    <title>Analysts Atelier | Dashboard</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- External resources -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="site-header" role="banner">
+        <div class="logo-container">
+            <a href="homepage.html" aria-label="Go to homepage">
+                <img src="Images/CF_Master_White (1).png" alt="CreateFuture Logo" class="nav-logo">
+            </a>
+        </div>
+        <nav class="main-nav" role="navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="competency-frameworks.html">Competency Frameworks</a></li>
+                <li class="nav-dropdown">
+                    <a href="skills-centre.html" class="nav-dropdown-toggle">Skills Centre</a>
+                    <div class="nav-dropdown-menu">
+                        <a href="skills-centre.html">Skills Dashboard</a>
+                        <a href="search-skills.html">Search Skills</a>
+                        <a href="review-my-skills.html">Review My Skills</a>
+                    </div>
+                </li>
+                <li><a href="#" aria-label="Atelier - Coming soon">Atelier</a></li>
+                <li><a href="who-we-are.html">Who We Are</a></li>
+                <li><a href="#" class="support-link">Support</a></li>
+                <li><button type="button" class="logout-link" onclick="logout()" aria-label="Log out of your account">Log Out</button></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="header-divider" role="separator"></div>
+    
+    <!-- Main Content -->
+    <main class="content-wrapper" role="main">
+        <!-- Page Header Section -->
+        <div style="padding: 10px 40px 30px 40px; max-width: 1200px; margin: 0 auto;">
+            <h1 style="font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 700; margin: 0 0 15px 0; color: #fff; background: linear-gradient(135deg, #fff 0%, #c4ff35 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Welcome, User!</h1>
+            <p style="font-size: 1.2rem; color: #ffffff; margin: 0; line-height: 1.6; font-weight: 500; opacity: 0.9;">Choose a tool below to get started with your professional development journey</p>
+        </div>
+        
+        <section class="dashboard-grid" aria-label="Available tools and features">
+            <article class="dashboard-card">
+                <a href="competency-frameworks.html" class="card-link" aria-describedby="frameworks-desc">
+                    <div class="card-icon">
+                        <i class="fas fa-sitemap" aria-hidden="true"></i>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="card-title">Competency Frameworks</h2>
+                        <p class="card-description">Access and manage your professional competency frameworks. Track your skills and development progress.</p>
+                        <span class="card-action">Get Started <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <p id="frameworks-desc" class="sr-only">Access and manage your professional competency frameworks</p>
+                </a>
+            </article>
+            
+            <article class="dashboard-card">
+                <a href="skills-centre.html" class="card-link" aria-describedby="skills-desc">
+                    <div class="card-icon">
+                        <i class="fas fa-brain" aria-hidden="true"></i>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="card-title">Skills Centre</h2>
+                        <p class="card-description">View and analyze skills data across the organization. Discover learning opportunities and career paths.</p>
+                        <span class="card-action">Explore Skills <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <p id="skills-desc" class="sr-only">View and analyze skills data across the organization</p>
+                </a>
+            </article>
+            
+            <article class="dashboard-card">
+                <a href="#" class="card-link coming-soon" aria-describedby="atelier-desc">
+                    <div class="card-icon">
+                        <i class="fas fa-paint-brush" aria-hidden="true"></i>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="card-title">Atelier</h2>
+                        <p class="card-description">Creative workspace for collaborative projects and innovative solutions. Build and share your ideas.</p>
+                        <span class="card-action">Coming Soon <i class="fas fa-clock"></i></span>
+                    </div>
+                    <div class="coming-soon-badge">Coming Soon</div>
+                    <p id="atelier-desc" class="sr-only">Creative workspace for collaborative projects - Coming soon</p>
+                </a>
+            </article>
+            
+            <article class="dashboard-card">
+                <a href="who-we-are.html" class="card-link" aria-describedby="who-we-are-desc">
+                    <div class="card-icon">
+                        <i class="fas fa-users" aria-hidden="true"></i>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="card-title">Who We Are</h2>
+                        <p class="card-description">Discover our journey from pre-sale to delivery. Learn how we transform visions into reality.</p>
+                        <span class="card-action">Explore Our Journey <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <p id="who-we-are-desc" class="sr-only">Discover our journey from pre-sale to delivery</p>
+                </a>
+            </article>
+            
+            <article class="dashboard-card">
+                <a href="#" class="card-link support-link" aria-describedby="support-desc" onclick="openSupportModal(event)">
+                    <div class="card-icon">
+                        <i class="fas fa-life-ring" aria-hidden="true"></i>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="card-title">Support & Help</h2>
+                        <p class="card-description">Get help with using the platform, access documentation, or contact our support team.</p>
+                        <span class="card-action">Get Help <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <p id="support-desc" class="sr-only">Access support documentation and contact help desk</p>
+                </a>
+            </article>
+        </section>
+    </main>
+
+    <!-- Support Modal -->
+    <div id="support-modal" class="modal" style="display: none;">
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Support & Help Center</h2>
+                    <button class="modal-close" onclick="closeSupportModal()" aria-label="Close support modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="support-options">
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="support-content">
+                                <h3>User Guide</h3>
+                                <p>Access comprehensive documentation and tutorials</p>
+                                <a href="#" class="support-link-btn">View Guide</a>
+                            </div>
+                        </div>
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="support-content">
+                                <h3>Video Tutorials</h3>
+                                <p>Watch step-by-step video guides for all features</p>
+                                <a href="#" class="support-link-btn">Watch Videos</a>
+                            </div>
+                        </div>
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="support-content">
+                                <h3>Contact Support</h3>
+                                <p>Get direct help from our support team</p>
+                                <a href="mailto:support@createfuture.com" class="support-link-btn">Send Email</a>
+                            </div>
+                        </div>
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="support-content">
+                                <h3>FAQ</h3>
+                                <p>Find answers to frequently asked questions</p>
+                                <a href="#" class="support-link-btn">View FAQ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="simple-auth.js"></script>
+    <script>
+        // Support modal functionality
+        function openSupportModal(event) {
+            event.preventDefault();
+            document.getElementById('support-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSupportModal() {
+            document.getElementById('support-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('support-modal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeSupportModal();
+            }
+        });
+
+        // Keyboard accessibility
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeSupportModal();
+            }
+        });
+
+        // Add hover effects for coming soon items
+        document.addEventListener('DOMContentLoaded', function() {
+            const comingSoonCards = document.querySelectorAll('.coming-soon');
+            comingSoonCards.forEach(card => {
+                card.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    // Show coming soon message
+                    const message = document.createElement('div');
+                    message.className = 'coming-soon-message';
+                    message.innerHTML = 'This feature is coming soon! Stay tuned for updates.';
+                    message.style.cssText = `
+                        position: fixed;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        background: linear-gradient(135deg, #c4ff35, #a8e6cf);
+                        color: #2c3e50;
+                        padding: 20px 30px;
+                        border-radius: 12px;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                        z-index: 10000;
+                        font-weight: 500;
+                        text-align: center;
+                        opacity: 0;
+                        animation: fadeInScale 0.3s ease-out forwards;
+                    `;
+                    
+                    document.body.appendChild(message);
+                    
+                    setTimeout(() => {
+                        message.style.animation = 'fadeOutScale 0.3s ease-in forwards';
+                        setTimeout(() => {
+                            document.body.removeChild(message);
+                        }, 300);
+                    }, 2000);
+                });
+            });
+        });
+    </script>
+    
+    <style>
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+        
+        @keyframes fadeOutScale {
+            from {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+        }
+    </style>
+</body>
+</html>

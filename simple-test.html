@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Modal Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .button { background: #007cba; color: white; padding: 10px 20px; border: none; margin: 10px; cursor: pointer; }
+        .button:hover { background: #005a87; }
+        #output { background: #f0f0f0; padding: 20px; margin: 20px 0; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>Simple Modal Test</h1>
+    
+    <button class="button" onclick="testBasic()">Test Basic Alert</button>
+    <button class="button" onclick="testConsole()">Test Console Log</button>
+    <button class="button" onclick="testScriptLoaded()">Test Script Loaded</button>
+    
+    <div id="output">
+        <h3>Output:</h3>
+        <div id="log"></div>
+    </div>
+    
+    <script>
+        console.log('=== Simple test script starting ===');
+        
+        function log(message) {
+            console.log(message);
+            const logDiv = document.getElementById('log');
+            if (logDiv) {
+                logDiv.innerHTML += '<div>' + new Date().toLocaleTimeString() + ': ' + message + '</div>';
+            }
+        }
+        
+        function testBasic() {
+            alert('Basic test works!');
+            log('Basic test executed');
+        }
+        
+        function testConsole() {
+            console.log('Console test works!');
+            log('Console test executed');
+        }
+        
+        function testScriptLoaded() {
+            log('Testing if script.js functions are available...');
+            log('Script.js size: Loading...');
+        }
+        
+        // Try to load script.js and see what happens
+        const script = document.createElement('script');
+        script.src = 'script.js';
+        script.onload = function() {
+            log('✅ script.js loaded successfully');
+            log('showUserEvidenceModal type: ' + typeof showUserEvidenceModal);
+            log('showUserGrowthModal type: ' + typeof showUserGrowthModal);
+            log('showUserSkillsModal type: ' + typeof showUserSkillsModal);
+        };
+        script.onerror = function() {
+            log('❌ Error loading script.js');
+        };
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            log('DOM loaded, appending script.js...');
+            document.head.appendChild(script);
+        });
+        
+        log('Simple test script loaded');
+    </script>
+</body>
+</html>

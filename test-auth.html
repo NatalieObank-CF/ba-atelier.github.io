@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth Test</title>
+</head>
+<body>
+    <h1>Authentication Test</h1>
+    <div id="output"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        const output = document.getElementById('output');
+        
+        function log(message) {
+            console.log(message);
+            output.innerHTML += '<p>' + message + '</p>';
+        }
+
+        // Test authentication system
+        document.addEventListener('DOMContentLoaded', () => {
+            log('Page loaded, testing auth system...');
+            
+            try {
+                const authService = new AuthService();
+                log('AuthService created successfully');
+                
+                // Test session check
+                const session = authService.getSession();
+                log('Current session: ' + JSON.stringify(session));
+                
+                const isAuth = authService.isAuthenticated();
+                log('Is authenticated: ' + isAuth);
+                
+                // Test manual login
+                window.testLogin = async function() {
+                    try {
+                        log('Testing login...');
+                        const result = await authService.login('natalie@createfuture.com', 'natalie123');
+                        log('Login result: ' + JSON.stringify(result));
+                    } catch (error) {
+                        log('Login error: ' + error.message);
+                    }
+                };
+                
+                log('Test setup complete. You can call testLogin() in console.');
+                
+            } catch (error) {
+                log('Error creating AuthService: ' + error.message);
+                console.error(error);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Who We Are - Discover our journey from pre-sale to delivery">
+    <meta name="author" content="CreateFuture">
+    <title>Who We Are | Analysts Atelier</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- External resources -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Atelier-specific styles */
+        .atelier-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .atelier-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .atelier-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .atelier-hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .atelier-hero p {
+            font-size: 1.3rem;
+            margin: 0;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .journey-timeline {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .timeline-header h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0 0 15px 0;
+        }
+
+        .timeline-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .timeline-container {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to bottom, #e74c3c, #3498db, #27ae60);
+            transform: translateX(-50%);
+            border-radius: 3px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 80px;
+            position: relative;
+            align-items: center;
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.animate-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            margin: 0 40px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .timeline-content:hover::before {
+            opacity: 1;
+        }
+
+        .timeline-content.active {
+            border-color: #667eea;
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.2);
+        }
+
+        .timeline-content.active::before {
+            opacity: 1;
+        }
+
+        .timeline-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            position: relative;
+            z-index: 3;
+            margin: 0 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            border: 4px solid white;
+        }
+
+        .timeline-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .timeline-icon.presales { 
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.4);
+        }
+        .timeline-icon.discovery { 
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4);
+        }
+        .timeline-icon.delivery { 
+            background: linear-gradient(135deg, #27ae60, #229954);
+            box-shadow: 0 10px 25px rgba(39, 174, 96, 0.4);
+        }
+
+        .phase-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+            color: #1a1a1a;
+            position: relative;
+            z-index: 2;
+        }
+
+        .phase-subtitle {
+            font-size: 0.85rem;
+            color: #667eea;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+        }
+
+        .phase-description {
+            color: #333;
+            line-height: 1.7;
+            margin: 0 0 25px 0;
+            font-size: 1.05rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .phase-activities {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .phase-activities li {
+            padding: 12px 0;
+            border-left: 4px solid #ecf0f1;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        .phase-activities li:hover {
+            border-left-color: #667eea;
+            transform: translateX(5px);
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .phase-activities li i {
+            margin-right: 15px;
+            color: #667eea;
+            width: 20px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .phase-activities li:hover i {
+            transform: scale(1.2);
+            color: #764ba2;
+        }
+
+        /* Phase number indicators */
+        .timeline-content::after {
+            content: attr(data-phase);
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 3px solid white;
+        }
+
+        /* Enhanced connector lines */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, rgba(102, 126, 234, 0.3), transparent);
+            left: 50%;
+            top: -30px;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .timeline-item:first-child::before {
+            display: none;
+        }
+
+        .impact-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .analysts-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .analysts-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .analyst-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .analyst-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .analyst-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .analyst-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .analyst-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            position: relative;
+            border: 4px solid #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .analyst-card:hover .analyst-image {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .analyst-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .analyst-card:hover .analyst-image img {
+            transform: scale(1.1);
+        }
+
+        .analyst-info {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .analyst-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            color: #2c3e50;
+            transition: color 0.3s ease;
+        }
+
+        .analyst-card:hover .analyst-name {
+            color: #667eea;
+        }
+
+        .analyst-title {
+            color: #666;
+            font-size: 0.95rem;
+            margin: 0;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .case-studies-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 80px 20px;
+        }
+
+        .case-studies-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .case-study.featured {
+            grid-row: 1 / 3;
+        }
+
+        .case-study {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .case-study:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .case-study-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .case-study.featured .case-study-image {
+            height: 250px;
+        }
+
+        .case-study-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .case-study:hover .case-study-image img {
+            transform: scale(1.05);
+        }
+
+        .case-study-overlay {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .case-study-category {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .case-study-content {
+            padding: 25px;
+        }
+
+        .case-study.featured .case-study-content {
+            padding: 30px;
+        }
+
+        .case-study-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+            color: #2c3e50;
+            line-height: 1.3;
+        }
+
+        .case-study.featured .case-study-title {
+            font-size: 1.6rem;
+        }
+
+        .case-study-excerpt {
+            color: #666;
+            line-height: 1.6;
+            margin: 0 0 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .case-study.featured .case-study-excerpt {
+            font-size: 1.05rem;
+        }
+
+        .case-study-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .case-study-link {
+            display: inline-flex;
+            align-items: center;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .case-study-link:hover {
+            color: #764ba2;
+            transform: translateX(5px);
+        }
+
+        .case-study-link i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .case-study-link:hover i {
+            transform: translateX(3px);
+        }
+
+        .case-studies-cta {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 60px auto 0;
+        }
+
+        .case-studies-cta p {
+            font-size: 1.1rem;
+            color: #666;
+            margin: 0 0 25px 0;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #c4ff35, #a8e6cf);
+            color: #2c3e50;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(196, 255, 53, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(196, 255, 53, 0.4);
+            color: #2c3e50;
+        }
+
+        .cta-button.secondary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .cta-button.secondary:hover {
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .atelier-hero h1 { font-size: 2.5rem; }
+            .timeline-line { display: none; }
+            .timeline-item { flex-direction: column !important; }
+            .timeline-item:nth-child(even) { flex-direction: column !important; }
+            .timeline-content { margin: 20px 0; }
+            .timeline-icon { margin: 20px 0; }
+            .analysts-grid { 
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 20px;
+            }
+            .analyst-card {
+                padding: 25px 15px;
+            }
+            .analyst-image {
+                width: 80px;
+                height: 80px;
+            }
+            .analyst-name {
+                font-size: 1.1rem;
+            }
+            .analyst-title {
+                font-size: 0.9rem;
+            }
+            .case-studies-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                gap: 20px;
+            }
+            .case-study.featured {
+                grid-row: auto;
+            }
+            .case-study-image {
+                height: 180px;
+            }
+            .case-study.featured .case-study-image {
+                height: 200px;
+            }
+            .case-study-content {
+                padding: 20px;
+            }
+            .case-study.featured .case-study-content {
+                padding: 25px;
+            }
+            .case-studies-cta {
+                margin: 40px auto 0;
+                padding: 30px 20px;
+            }
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(2) { animation-delay: 2s; }
+        .floating-element:nth-child(3) { animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Modal styles from homepage */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: scale(1);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.hidden .modal-content {
+            transform: scale(0.9);
+        }
+
+        .modal-header {
+            padding: 30px 30px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #2c3e50;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            padding: 10px;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 0 30px 30px;
+        }
+
+        .support-options {
+            display: grid;
+            gap: 20px;
+        }
+
+        .support-option {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border: 2px solid #f8f9fa;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .support-option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+        }
+
+        .support-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .support-content h3 {
+            margin: 0 0 5px 0;
+            color: #2c3e50;
+            font-family: 'Syne', sans-serif;
+            font-weight: 600;
+        }
+
+        .support-content p {
+            margin: 0 0 10px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .support-link-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: transform 0.3s ease;
+        }
+
+        .support-link-btn:hover {
+            transform: translateY(-1px);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="site-header" role="banner">
+        <div class="logo-container">
+            <a href="homepage.html" aria-label="Go to homepage">
+                <img src="Images/CF_Master_White (1).png" alt="CreateFuture Logo" class="nav-logo">
+            </a>
+        </div>
+        <nav class="main-nav" role="navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="competency-frameworks.html">Competency Frameworks</a></li>
+                <li class="nav-dropdown">
+                    <a href="skills-centre.html" class="nav-dropdown-toggle">Skills Centre</a>
+                    <div class="nav-dropdown-menu">
+                        <a href="skills-centre.html">Skills Dashboard</a>
+                        <a href="search-skills.html">Search Skills</a>
+                        <a href="review-my-skills.html">Review My Skills</a>
+                    </div>
+                </li>
+                <li><a href="#" aria-label="Atelier - Coming soon">Atelier</a></li>
+                <li><a href="who-we-are.html" class="nav-active">Who We Are</a></li>
+                <li><a href="#" class="support-link">Support</a></li>
+                <li><button type="button" class="logout-link" onclick="logout()" aria-label="Log out of your account">Log Out</button></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="header-divider" role="separator"></div>
+
+    <!-- Hero Section -->
+    <section class="atelier-hero">
+        <div class="floating-elements">
+            <i class="fas fa-lightbulb floating-element" style="top: 20%; left: 10%; font-size: 3rem;"></i>
+            <i class="fas fa-cogs floating-element" style="top: 60%; right: 15%; font-size: 2.5rem;"></i>
+            <i class="fas fa-rocket floating-element" style="top: 30%; right: 30%; font-size: 2rem;"></i>
+        </div>
+        <div class="atelier-hero-content">
+            <h1>Who We Are</h1>
+            <p>We're business analysts who transform ideas into reality. From the first spark of a client's vision to the final delivery of exceptional solutions, we guide every step of the journey with expertise, creativity, and unwavering commitment to excellence.</p>
+        </div>
+    </section>
+
+    <!-- Journey Timeline -->
+    <section class="journey-timeline">
+        <div class="timeline-header">
+            <h2>Our Journey: From Vision to Reality</h2>
+            <p>Discover how we transform client challenges into innovative solutions through our comprehensive approach to business analysis and delivery.</p>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <!-- Pre-Sales/Bids Phase -->
+            <div class="timeline-item" onclick="expandPhase(this)">
+                <div class="timeline-content" data-phase="1">
+                    <div class="phase-subtitle">Phase 1</div>
+                    <h3 class="phase-title">Pre-Sales & Bids</h3>
+                    <p class="phase-description">We dive deep into understanding your challenges, exploring possibilities, and crafting compelling proposals that align with your strategic objectives.</p>
+                    <ul class="phase-activities">
+                        <li><i class="fas fa-search"></i>Stakeholder discovery and needs analysis</li>
+                        <li><i class="fas fa-target"></i>Business case development and value proposition</li>
+                        <li><i class="fas fa-handshake"></i>Proposal creation and client engagement</li>
+                        <li><i class="fas fa-chart-line"></i>Risk assessment and opportunity identification</li>
+                    </ul>
+                </div>
+                <div class="timeline-icon presales">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+            </div>
+
+            <!-- Discovery Phase -->
+            <div class="timeline-item" onclick="expandPhase(this)">
+                <div class="timeline-icon discovery">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="timeline-content" data-phase="2">
+                    <div class="phase-subtitle">Phase 2</div>
+                    <h3 class="phase-title">Discovery</h3>
+                    <p class="phase-description">Through collaborative workshops and detailed analysis, we uncover the true requirements and design the roadmap for success.</p>
+                    <ul class="phase-activities">
+                        <li><i class="fas fa-users"></i>Stakeholder workshops and requirement elicitation</li>
+                        <li><i class="fas fa-sitemap"></i>Process mapping and current state analysis</li>
+                        <li><i class="fas fa-clipboard-list"></i>Functional and non-functional requirements documentation</li>
+                        <li><i class="fas fa-balance-scale"></i>Options analysis and feasibility assessment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Delivery Phase -->
+            <div class="timeline-item" onclick="expandPhase(this)">
+                <div class="timeline-content" data-phase="3">
+                    <div class="phase-subtitle">Phase 3</div>
+                    <h3 class="phase-title">Delivery</h3>
+                    <p class="phase-description">We transform requirements into working solutions, managing the entire delivery process from design through implementation to ongoing support.</p>
+                    <ul class="phase-activities">
+                        <li><i class="fas fa-drafting-compass"></i>Solution design and architecture planning</li>
+                        <li><i class="fas fa-code"></i>Development coordination and quality assurance</li>
+                        <li><i class="fas fa-rocket"></i>Go-live planning and deployment support</li>
+                        <li><i class="fas fa-life-ring"></i>Post-implementation support and continuous improvement</li>
+                    </ul>
+                </div>
+                <div class="timeline-icon delivery">
+                    <i class="fas fa-trophy"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Our Analysts Section -->
+    <section class="analysts-section">
+        <div class="timeline-header">
+            <h2>Meet Our Analysts</h2>
+            <p>Get to know the talented professionals who bring expertise, innovation, and dedication to every project</p>
+        </div>
+
+        <div class="analysts-grid">
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Alex pfp.png" alt="Alex Collins" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Alex Collins</h3>
+                    <p class="analyst-title">Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Amy pfp.png" alt="Amy Nicholson" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Amy Nicholson</h3>
+                    <p class="analyst-title">Senior Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Ben pfp.png" alt="Ben Riddell" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Ben Riddell</h3>
+                    <p class="analyst-title">Business Analyst (C)</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Bob pfp.png" alt="Bob Workman" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Bob Workman</h3>
+                    <p class="analyst-title">Senior Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Bunmi pfp.png" alt="Bunmi Oliyide" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Bunmi Oliyide</h3>
+                    <p class="analyst-title">Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Christine pfp.png" alt="Christine Orr" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Christine Orr</h3>
+                    <p class="analyst-title">Lead Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Craig pfp.png" alt="Craig Gibson" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Craig Gibson</h3>
+                    <p class="analyst-title">Senior Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Dawn pfp.png" alt="Dawn Keegan" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Dawn Keegan</h3>
+                    <p class="analyst-title">Capability Lead</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Gavin pfp.png" alt="Gavin Hill" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Gavin Hill</h3>
+                    <p class="analyst-title">Principal Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Jim pfp.png" alt="Jim Coburn" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Jim Coburn</h3>
+                    <p class="analyst-title">Senior Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Jonny pfp.png" alt="Jonny Morris" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Jonny Morris</h3>
+                    <p class="analyst-title">Senior Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Nat pfp.png" alt="Natalie Obank" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Natalie Obank</h3>
+                    <p class="analyst-title">Senior Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Nicole pfp.png" alt="Nicole Shelley De Santana" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Nicole Shelley De Santana</h3>
+                    <p class="analyst-title">Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Nikke pfp.png" alt="Nikke Kangasmaa" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Nikke Kangasmaa</h3>
+                    <p class="analyst-title">Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Olaray pfp.png" alt="Olaray Oseni" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Olaray Oseni</h3>
+                    <p class="analyst-title">Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Seb pfp.png" alt="Sebastian Gaetani" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Sebastian Gaetani</h3>
+                    <p class="analyst-title">Senior Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Skye pfp.png" alt="Skye Watkins" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Skye Watkins</h3>
+                    <p class="analyst-title">Senior Business Analyst</p>
+                </div>
+            </div>
+
+            <div class="analyst-card">
+                <div class="analyst-image">
+                    <img src="Images/Thais pfp.png" alt="Thais Ebling" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iIzk5OTk5OSIvPjxwYXRoIGQ9Ik02MCA3NUMyNS44IDc1IDUgOTAuOCA1IDExMFYxMjBIMTE1VjExMEMxMTUgOTAuOCA5NC4yIDc1IDYwIDc1WiIgZmlsbD0iIzk5OTk5OSIvPjwvc3ZnPg=='">
+                </div>
+                <div class="analyst-info">
+                    <h3 class="analyst-name">Thais Ebling</h3>
+                    <p class="analyst-title">Senior Business Analyst</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section class="case-studies-section">
+        <div class="timeline-header">
+            <h2>Case Studies</h2>
+            <p>Discover how we've helped clients transform their vision into reality through strategic business analysis and innovative solutions</p>
+        </div>
+
+        <div class="case-studies-grid">
+            <!-- Featured Case Study -->
+            <article class="case-study featured">
+                <div class="case-study-image">
+                    <img src="Images/Case Study-Experiment Img.png" alt="Experimentation Case Study" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgdmlld0JveD0iMCAwIDQwMCAyNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9IiNmOGY5ZmEiLz48dGV4dCB4PSIyMDAiIHk9IjEzMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmaWxsPSIjOTk5OTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DYXNLIFN0dWR5IEltYWdlPC90ZXh0Pjwvc3ZnPg=='">
+                    <div class="case-study-overlay">
+                        <span class="case-study-category">Experimentation</span>
+                    </div>
+                </div>
+                <div class="case-study-content">
+                    <h3 class="case-study-title">From Library to Research Lab</h3>
+                    <p class="case-study-excerpt">Sharing how with our help, Flutter are revolutionising their approach to experimentation and innovation.</p>
+                    <div class="case-study-meta">
+                        <span class="case-study-date">Coming Soon</span>
+                        <span class="case-study-read-time">5 min read</span>
+                    </div>
+                    <a href="#" class="case-study-link">Read Full Case Study <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <!-- Regular Case Studies -->
+            <article class="case-study">
+                <div class="case-study-image">
+                    <img src="assets/Images/case-study-placeholder.jpg" alt="Process Optimization Case Study" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgdmlld0JveD0iMCAwIDQwMCAyNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9IiNmOGY5ZmEiLz48dGV4dCB4PSIyMDAiIHk9IjEzMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmaWxsPSIjOTk5OTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DYXNLIFN0dWR5IEltYWdlPC90ZXh0Pjwvc3ZnPg=='">
+                    <div class="case-study-overlay">
+                        <span class="case-study-category">Process Optimization</span>
+                    </div>
+                </div>
+                <div class="case-study-content">
+                    <h3 class="case-study-title">Streamlining Operations for Maximum Impact</h3>
+                    <p class="case-study-excerpt">Discover how strategic process analysis led to significant cost savings and improved service delivery for a healthcare provider.</p>
+                    <div class="case-study-meta">
+                        <span class="case-study-date">Coming Soon</span>
+                        <span class="case-study-read-time">4 min read</span>
+                    </div>
+                    <a href="#" class="case-study-link">Read Full Case Study <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <article class="case-study">
+                <div class="case-study-image">
+                    <img src="assets/Images/case-study-placeholder.jpg" alt="Data Analytics Case Study" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgdmlld0JveD0iMCAwIDQwMCAyNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9IiNmOGY5ZmEiLz48dGV4dCB4PSIyMDAiIHk9IjEzMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmaWxsPSIjOTk5OTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DYXNLIFN0dWR5IEltYWdlPC90ZXh0Pjwvc3ZnPg=='">
+                    <div class="case-study-overlay">
+                        <span class="case-study-category">Data Analytics</span>
+                    </div>
+                </div>
+                <div class="case-study-content">
+                    <h3 class="case-study-title">Unlocking Insights Through Data-Driven Analysis</h3>
+                    <p class="case-study-excerpt">See how comprehensive data analysis revealed hidden opportunities and drove strategic decision-making for a retail client.</p>
+                    <div class="case-study-meta">
+                        <span class="case-study-date">Coming Soon</span>
+                        <span class="case-study-read-time">6 min read</span>
+                    </div>
+                    <a href="#" class="case-study-link">Read Full Case Study <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <article class="case-study">
+                <div class="case-study-image">
+                    <img src="assets/Images/case-study-placeholder.jpg" alt="Change Management Case Study" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgdmlld0JveD0iMCAwIDQwMCAyNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9IiNmOGY5ZmEiLz48dGV4dCB4PSIyMDAiIHk9IjEzMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmaWxsPSIjOTk5OTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DYXNLIFN0dWR5IEltYWdlPC90ZXh0Pjwvc3ZnPg=='">
+                    <div class="case-study-overlay">
+                        <span class="case-study-category">Change Management</span>
+                    </div>
+                </div>
+                <div class="case-study-content">
+                    <h3 class="case-study-title">Navigating Organizational Change Successfully</h3>
+                    <p class="case-study-excerpt">Explore how strategic change management ensured smooth transitions and high adoption rates during a major system implementation.</p>
+                    <div class="case-study-meta">
+                        <span class="case-study-date">Coming Soon</span>
+                        <span class="case-study-read-time">5 min read</span>
+                    </div>
+                    <a href="#" class="case-study-link">Read Full Case Study <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Support Modal -->
+    <div id="support-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Get Started</h2>
+                <button class="modal-close" onclick="closeSupportModal()" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="support-options">
+                    <div class="support-option">
+                        <div class="support-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="support-content">
+                            <h3>Schedule a Consultation</h3>
+                            <p>Book a discovery session to discuss your needs</p>
+                            <a href="#" class="support-link-btn">Book Now</a>
+                        </div>
+                    </div>
+                    <div class="support-option">
+                        <div class="support-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="support-content">
+                            <h3>Send Us Your Challenge</h3>
+                            <p>Describe your project and we'll get back to you</p>
+                            <a href="mailto:hello@createfuture.com" class="support-link-btn">Email Us</a>
+                        </div>
+                    </div>
+                    <div class="support-option">
+                        <div class="support-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="support-content">
+                            <h3>Call Our Team</h3>
+                            <p>Speak directly with one of our experts</p>
+                            <a href="tel:+1234567890" class="support-link-btn">Call Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="simple-auth.js"></script>
+    <script>
+        // Authentication check
+        if (!isAuthenticated()) {
+            window.location.href = 'index.html';
+        }
+
+        // Phase expansion animation
+        function expandPhase(element) {
+            // Remove active class from all items
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                item.querySelector('.timeline-content').classList.remove('active');
+            });
+            
+            // Add active class to clicked item
+            const content = element.querySelector('.timeline-content');
+            content.classList.add('active');
+            
+            // Add pulse effect to icon
+            const icon = element.querySelector('.timeline-icon');
+            icon.style.animation = 'pulse 0.6s ease-in-out';
+            setTimeout(() => {
+                icon.style.animation = '';
+            }, 600);
+            
+            // Scroll the item into view with offset
+            setTimeout(() => {
+                element.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            }, 100);
+        }
+
+        // Enhanced intersection observer for timeline visibility
+        function initializeTimelineAnimations() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            const observerOptions = {
+                threshold: 0.2,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        // Stagger the animation
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 200);
+                    }
+                });
+            }, observerOptions);
+
+            timelineItems.forEach(item => {
+                observer.observe(item);
+            });
+        }
+
+        // Add pulse animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1) rotate(0deg); }
+                25% { transform: scale(1.1) rotate(2deg); }
+                50% { transform: scale(1.15) rotate(-2deg); }
+                75% { transform: scale(1.1) rotate(1deg); }
+                100% { transform: scale(1) rotate(0deg); }
+            }
+            
+            @keyframes slideInLeft {
+                from {
+                    opacity: 0;
+                    transform: translateX(-50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            
+            @keyframes slideInRight {
+                from {
+                    opacity: 0;
+                    transform: translateX(50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content {
+                animation: slideInLeft 0.6s ease-out forwards;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-content {
+                animation: slideInRight 0.6s ease-out forwards;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Modal functionality
+        function openSupportModal(event) {
+            event.preventDefault();
+            document.getElementById('support-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSupportModal() {
+            document.getElementById('support-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('support-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSupportModal();
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe timeline items for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize timeline animations
+            initializeTimelineAnimations();
+            
+            // Initialize impact card animations
+            document.querySelectorAll('.impact-card').forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(30px)';
+                item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                
+                setTimeout(() => {
+                    observer.observe(item);
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
